@@ -27,7 +27,7 @@ nav{border:0;gap:0;overflow:hidden;border-radius:14px;margin:17px 0 24px}nav but
 .paint{width:60px;height:55px;border:2px solid #36284422;background:var(--paint);border-radius:52% 48% 42% 39% / 67% 63% 37% 33%;box-shadow:inset 0 -5px #0001;color:#352737}.paint.black,.paint.brown{color:white}.paint:before,.paint:after{content:"";width:5px;height:7px;background:currentColor;border-radius:50%;position:absolute;left:15px;top:23px;box-shadow:21px 0 currentColor}.paint:after{width:9px;height:5px;left:9px;top:31px;background:#ff9896;box-shadow:29px 0 #ff9896}.grid .paint i{width:10px;height:7px;border:none;border-bottom:2px solid;border-radius:50%;margin-top:10px;box-shadow:none}.paint i:before{content:"";position:absolute;left:12px;top:8px;width:11px;height:6px;border-radius:50%;transform:rotate(-31deg);background:#ffffffa8}
 @media screen{
 .grid .card{min-height:159px}.explain,.sentence,.try{border:1px solid #405169;background:#233147;padding:20px;border-radius:16px}.explain p,.try p{font-size:16px;line-height:1.6;margin-bottom:0}.explain strong{background:none;color:#94caff;padding:0;text-transform:uppercase;letter-spacing:1.3px}.explain h3{margin:6px 0}.chunks,.sentences{display:grid;gap:12px;margin:20px 0}.chunks{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.chunks div{display:flex;flex-direction:column;gap:5px;background:#dbefff;color:#1e537e;border-radius:12px;padding:13px}.chunks div:nth-child(2){background:#ffebd0;color:#8b410f}.chunks div:nth-child(3){background:#e4dcff;color:#513991}.chunks div:nth-child(4){background:#d3f6e6;color:#185e47}.chunks small{font-size:14px}.try,article>.card{margin-top:12px}.try{padding:10px}.try p{margin:10px}.sentences{grid-template-columns:repeat(2,minmax(0,1fr))}.sentence button{float:right;color:#81caf4}.sentence small{font-weight:bold;opacity:.7}.sentence p{font-weight:650;margin:12px 0 6px;line-height:1.5}.sentence .meaning{line-height:1.6}mark{background:transparent;font-weight:bold;color:#72e4c9}.tools h2{margin:0 auto 0 0}
-body:not(.dark){background:#f6f8fc;color:#20324a}body:not(.dark) :is(aside,.grid .card,.card,.options button,#bank button,input,.sentence,.explain,.try){background:white;color:#263b53;border-color:#d9e4f0}body:not(.dark) aside{border-right:1px solid #e1e7f0}body:not(.dark) :is(.lesson,.card b){color:#243a52}body:not(.dark) :is(.course,h4){color:#596e84}body:not(.dark) :is(summary,.lesson.active){background:#ffe9e8;color:#9e303c}body:not(.dark) summary small{background:white}body:not(.dark) :is(.lesson,.theme,.options button,#bank button,.tools button):hover{background:#e6effa}body:not(.dark) nav button{background:#e0e8f3;color:#355477}body:not(.dark) nav :is(button.active,button:hover){background:#386da2;color:white}body:not(.dark) .group{background:#ddecfc;border-color:#c6daf0}body:not(.dark) .grid{background:#e0e9f3}body:not(.dark) :is(.tools button,.card){border-color:#d4e0ed}body:not(.dark) .card button{background:#edf5ff;color:#315d83}body:not(.dark) .grid .card button{background:transparent;color:#577b9d}body:not(.dark) .grid .card button:hover{background:#5384b51a}body:not(.dark) :is(.sentence button,.explain strong){color:#275d98}body:not(.dark) mark{color:#00715c}body:not(.dark) :is(#audio,#feedback){color:#984616}body:not(.dark) .meaning{color:#4e6179}
+body:not(.dark){background:#f6f8fc;color:#20324a}body:not(.dark) :is(aside,.grid .card,.card,.options button,#bank button,input,.sentence,.explain,.try){background:white;color:#263b53;border-color:#d9e4f0}body:not(.dark) aside{border-right:1px solid #e1e7f0}body:not(.dark) :is(.lesson,.card b){color:#243a52}body:not(.dark) :is(.course,h4){color:#596e84}body:not(.dark) :is(aside summary,.lesson.active){background:#ffe9e8;color:#9e303c}body:not(.dark) summary small{background:white}body:not(.dark) :is(.lesson,.theme,.options button,#bank button,.tools button):hover{background:#e6effa}body:not(.dark) nav button{background:#e0e8f3;color:#355477}body:not(.dark) nav :is(button.active,button:hover){background:#386da2;color:white}body:not(.dark) .group{background:#ddecfc;border-color:#c6daf0}body:not(.dark) .grid{background:#e0e9f3}body:not(.dark) :is(.tools button,.card){border-color:#d4e0ed}body:not(.dark) .card button{background:#edf5ff;color:#315d83}body:not(.dark) .grid .card button{background:transparent;color:#577b9d}body:not(.dark) .grid .card button:hover{background:#5384b51a}body:not(.dark) :is(.sentence button,.explain strong){color:#275d98}body:not(.dark) mark{color:#00715c}body:not(.dark) :is(#audio,#feedback){color:#984616}body:not(.dark) .meaning{color:#4e6179}
 @media(max-width:800px){.sentences{grid-template-columns:1fr}.tools h2{font-size:18px}.chunks{grid-template-columns:1fr 1fr}}
 }
 @media print{.theme,.drawing,.paint,.england{display:none}}
@@ -158,6 +158,8 @@ aside .theme+.theme{margin-top:0}.theme[aria-checked=true] i{background:#3986bb}
 .yg-practice form{display:grid;gap:12px}.yg-practice form button{justify-self:start}
 aside .credits{display:block;font-size:12px;line-height:1.6;color:inherit;margin:24px 10px}.credits a{color:inherit}
 @media(max-width:540px){.unitList>div{padding:5px}.breakRow .unitList{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}.breakRow dt,.breakRow dd{font-size:14px}}
+
+body:not(.dark) .yg-layout summary,body.dark .yg-layout summary{background:transparent;color:inherit;border-radius:0;font-weight:600} .yg-layout summary::marker{color:currentColor} .people:has(img:nth-child(4):last-child){max-width:72px}.people:has(img:nth-child(2):last-child) img{width:44px;height:52px}
 </style>
 <body><aside></aside><main></main><script>const lessons=[
   {
@@ -698,11 +700,13 @@ function picture(j){
  if(i===3&&j===3){key='like';badge='♥♥'}
  if(i===2&&j===14)badge='+1'
  if(i===10&&j===8){key='358';badge='…'}
- if(i===9&&j===6){key='417';badge='↑'}
- if(i===9&&j===7){key='423';badge='↓'}
- if(i===9&&j>=8&&j<=13)return '<span class="people">'+Array.from({length:j-7},(_,n)=>'<img alt="" src="'+drawings[n%2?423:417]+'">').join('')+'</span>'
+ if(i===9&&j===1)key='wave'
+ if(i===9&&j===4)key='442'
+ if(i===9&&j===6){key='wave';badge='↑'}
+ if(i===9&&j===7){key='442';badge='↓'}
+ if(i===9&&j>=8&&j<=13)return '<span class="people">'+Array.from({length:j-7},(_,n)=>'<img alt="" src="'+drawings[n%2?442:'wave']+'">').join('')+'</span>'
  if(i===6&&j<12)return '<span class="digits"><img alt="" src="'+drawings[[442,417,423,'hello',194,137,'teacher',442,417,423,194,442][j]]+'"><b>'+badge+'</b></span>'
- if(i===10&&j===6)return '<span class="people"><img alt="" src="'+drawings[417]+'"><img alt="" src="'+drawings[417]+'"></span>'
+ if(i===10&&j===6)return '<span class="people"><img alt="" src="'+drawings['wave']+'"><img alt="" src="'+drawings['wave']+'"></span>'
  if(i===10&&j>=1&&j<=4)key=j%2?'417':'423'
  if(i===4&&j>=9&&j<=12)return '<span class="speaker"><img alt="" src="'+drawings[417]+'"><img alt="" src="'+drawings[key]+'"></span>'
  if(key==='paint')return '<span class="paint '+badge+'" style="--paint:'+({red:'#fb5959',green:'#4ab978',yellow:'#ffdc56',blue:'#5299ee',brown:'#a36a50',black:'#343343',white:'#fff',purple:'#ac75ec'})[badge]+'"><i></i></span>'

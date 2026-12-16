@@ -131,6 +131,7 @@ body:not(.dark){background:#f6f8fc;color:#20324a}body:not(.dark) :is(aside,.grid
 @media(max-width:540px){.yg-formula{font-size:17px}.yg-example small{padding:4px 10px}.yg-panel{padding:16px 12px}}
 .yg-panel .roles h4{font-size:20px;text-transform:none;letter-spacing:normal;color:white;margin:22px 0 8px}.roles b{color:#ffda7d}.roles u{text-underline-offset:4px;text-decoration-color:#72e5ce;text-decoration-thickness:2px}.yg-panel .roles table{min-width:0;line-height:1.5}.roles td{width:50%;vertical-align:top}.roles button{display:inline;text-align:left;color:white;background:none;padding:0 0 6px}.roles svg{vertical-align:middle;margin-left:7px}.roles td div{color:#d5e3ff;font-size:14px}.roles p{margin-top:12px}
 @media(max-width:520px){.roles table{font-size:14px}.roles td,.roles th{padding:6px!important}}
+.sentence button.whyItu{float:none;margin-top:12px;padding:5px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}.yg-panel .switchPoint{margin-top:14px;color:#fff2ad;text-decoration:underline;text-underline-offset:4px}.yg-panel .roles td{font-size:16px}
 </style>
 <body><aside></aside><main></main><script>const lessons=[
   {
@@ -436,6 +437,25 @@ const material=[
  const sentences=rows.map(([id,en])=>[id.join(' ').replace(/ nya /g,'nya '),en.join(' ')])
  return {title,form,why,rows,sentences,tip,ask,answer}
 })
+
+const pointingCard={
+ title:'Pointing out a particular animal',
+ form:'Animal + itu + colour',
+ why:'Imagine you see several fish and point to one. In English you say “that fish”. In Indonesian the noun comes first, so you say ikan itu. Add hijau (green) to describe it. Ikan itu hijau means “That fish is green.” Indonesian needs no separate word for “is” here.',
+ tip:'Ikan hijau means “a green fish”. Ikan itu means “that fish”. The word itu tells us which fish you mean. It does not mean “is”.',
+ ask:'That cat is white.',answer:'Kucing itu putih.',
+ rows:[[['Ikan','itu','hijau.'],['That fish','is','green.']],[['Burung','itu','kuning.'],['That bird','is','yellow.']],[['Kuda','itu','cokelat.'],['That horse','is','brown.']]]
+}
+pointingCard.sentences=pointingCard.rows.map(row=>row.map(parts=>parts.join(' ')))
+const pointsFor=lesson=>lesson===0?[grammarCards[0],pointingCard]:[grammarCards[lesson]]
+let point=0
+function choosePoint(j){
+ go(i,1,j)
+ $('article').scrollIntoView({block:'start'})
+}
+function grammarPrint(lesson){
+ return pointsFor(lesson).map(c=>'<h3>'+c.form+'</h3><p>'+c.why+'</p>'+c.sentences.map(([s,e])=>'<div>'+s+' &mdash; '+e+'</div>').join('')).join('')
+}
 </script><script>const examples=[
 'Kucing saya merah bata.=My cat is brick red.|Burung itu kuning.=That bird is yellow.|Ikan itu hijau.=That fish is green.|Saya suka ikan biru.=I like blue fish.|Anjing saya hitam.=My dog is black.|Kelinci saya putih.=My rabbit is white.|Kuda itu cokelat.=That horse is brown.|Saya menggambar gajah ungu.=I draw a purple elephant.|Sapi itu hitam dan putih.=That cow is black and white.',
 'Saya punya hewan peliharaan.=I have a pet.|Saya tidak punya ular.=I do not have a snake.|Tikus itu kecil.=That mouse is small.|Kura-kura saya hijau.=My turtle is green.|Monyet itu makan pisang.=That monkey eats a banana.|Burung saya kuning.=My bird is yellow.|Ibu Rini guru saya.=Ms Rini is my teacher.|Saya murid baru.=I am a new student.|Tolong dengarkan guru.=Please listen to the teacher.|Tulis nama kamu.=Write your name.|Baca buku ini.=Read this book.|Terima kasih atas bantuanmu.=Thank you for your help.|Jawaban kamu benar.=Your answer is correct.',
@@ -471,12 +491,12 @@ const usagePairs=[
 function usageView(){
  return '<div class="tools"><h2>Words in usage</h2><label><input type="checkbox" checked onchange="this.closest(\'article\').classList.toggle(\'hideEN\',!this.checked)"> English</label></div><div class="sentences">'+examples[i].map(([s,e],j)=>{
  const [a,b]=usagePairs[i][j]
- return '<div class="sentence"><button aria-label="Listen to sentence '+(j+1)+'" onclick="speak(examples[i]['+j+'][0])">'+icons.Volume2+'</button><small>'+num(j+1)+'</small><p lang="id">'+s.replace(a,'<mark>'+a+'</mark>')+'</p><div class="meaning">'+e.replace(b,'<mark>'+b+'</mark>')+'</div></div>'
+ return '<div class="sentence"><button aria-label="Listen to sentence '+(j+1)+'" onclick="speak(examples[i]['+j+'][0])">'+icons.Volume2+'</button><small>'+num(j+1)+'</small><p lang="id">'+s.replace(a,'<mark>'+a+'</mark>')+'</p><div class="meaning">'+e.replace(b,'<mark>'+b+'</mark>')+'</div>'+(i===0&&[1,2,6,8].includes(j)?'<button class="whyItu" onclick="choosePoint(1)">Why use itu?</button>':'')+'</div>'
  }).join('')+'</div><button class="primary" onclick="practiceOrder()">Practise word order '+icons.ArrowRight+'</button>'
 }
 function practiceOrder(){ordering=true;draw();$('article').scrollIntoView({block:'start'})}
 </script><script>function painted(j,k){
- const parts=grammarCards[i].rows[j][k]
+ const parts=pointsFor(i)[point].rows[j][k]
  const last=parts.at(-1)
  const prefix=lines[j][k].slice(0,-last.length)
  return '<span>'+prefix+'</span><span>'+last+'</span>'
@@ -487,17 +507,21 @@ function revealLine(el,j){
  speak(lines[j][0])
 }
 function grammarQuiz(read){
- if(read){done['read-'+i]=true;save()}
+ if(read){done[readKey(point)]=true;save()}
  practiceOrder()
 }
+const readKey=j=>i===0?'read0-'+j:'read-'+i
 function grammarView(){
- const {title,form,why,rows:patterns,tip,ask,answer}=grammarCards[i],read=done['read-'+i]||done[key()]
+ const points=pointsFor(i),isRead=j=>done[readKey(j)]||done[key()]&&(i!==0||j===0)
+ const menu=points.map((card,j)=>'<button '+(j===point?'aria-current="step"':'')+' onclick="choosePoint('+j+')"><b>'+(isRead(j)?'&#10003;':j+1)+'</b><span>'+card.title+'<small class="yg-index-pattern">'+card.form+'</small></span></button>').join('')
+
+ const {title,form,why,rows:patterns,tip,ask,answer}=points[point],read=isRead(point)
  const headers=form.split(' + ').map(label=>'<th>'+label+'</th>').join('')
  const rows=patterns.map(([id])=>'<tr>'+id.map((v,j)=>'<td>'+(i===11&&j===1?'-':'')+v.replace(/\.$/,'')+'</td>').join('')+'</tr>').join('')
- return '<div class="yg-layout"><div class="yg-panel"><div class="yg-count">Grammar 01</div><div class="yg-formula">'+form.split(' + ').map(v=>'<span>'+v+'</span>').join('')+'</div><h3>'+title+'</h3><p>'+why+'</p>'+
+ return '<div class="yg-layout"><div class="yg-panel"><div class="yg-count">Grammar '+num(point+1)+'</div><div class="yg-formula">'+form.split(' + ').map(v=>'<span>'+v+'</span>').join('')+'</div><h3>'+title+'</h3><p>'+why+'</p>'+
  lines.map(([s,e],j)=>'<button class="yg-example" aria-label="Play to reveal '+e+'" onclick="revealLine(this,'+j+')"><span class="spoken" aria-live="polite"><small>Play to reveal</small></span><span class="yg-en">'+painted(j,1)+'</span><i aria-hidden="true">&#9654;</i></button>').join('')+
- '<details><summary>Pattern table</summary><div style="overflow:auto"><table><thead><tr>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div><p>'+tip+'</p>'+wordRoles()+'</details><button class="yg-next" onclick="grammarQuiz(true)">'+(read?'Practise again':'Mark as read &amp; practise')+'</button></div>'+
- '<div class="yg-side"><div class="pointList"><div class="yg-heading">Grammar <small>'+(read?1:0)+' / 1</small></div><button aria-current="step" onclick="document.querySelector(\'.yg-panel\').scrollIntoView()"><b>'+(read?'&#10003;':'1')+'</b><span>'+title+'<small class="yg-index-pattern">'+form+'</small></span></button></div><div class="yg-quiz"><button class="vocab-quiz-start" onclick="grammarQuiz(false)"><i>&#9654;</i>'+(done[key()]?'Practice Again':'Start Quiz!')+'</button></div></div>'+
+ (i===0?'<button class="switchPoint" onclick="choosePoint('+(1-point)+')">'+(point?'Compare with saya (my)':'Why do we say ikan itu?')+'</button>':'')+'<details><summary>Pattern table</summary><div style="overflow:auto"><table><thead><tr>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div><p>'+tip+'</p>'+wordRoles()+'</details><button class="yg-next" onclick="grammarQuiz(true)">'+(read?'Practise again':'Mark as read &amp; practise')+'</button></div>'+
+ '<div class="yg-side"><div class="pointList"><div class="yg-heading">Grammar <small>'+points.filter((c,j)=>isRead(j)).length+' / '+points.length+'</small></div>'+menu+'</div><div class="yg-quiz"><button class="vocab-quiz-start" onclick="grammarQuiz(false)"><i>&#9654;</i>'+(done[key()]?'Practice Again':'Start Quiz!')+'</button></div></div>'+
  '<details class="yg-practice"><summary>Practice question</summary><p>'+ask+'</p><details><summary>Show answer</summary><p>'+answer+'</p></details></details></div>'
 }
 function englishForm(value){
@@ -509,6 +533,8 @@ function englishMatch(value,expected){
 }
 
 function wordRoles(){
+ if(i===0)return '<div class="roles"><h4>Which fish?</h4><table><tbody><tr><td>Ikan <b>saya</b> hijau.</td><td><b>My</b> fish is green.</td></tr><tr><td>Ikan <b>itu</b> hijau.</td><td><b>That</b> fish is green.</td></tr></tbody></table><p>Saya tells you whose fish it is. Itu points out which fish you mean.</p></div>'
+
  const pairs=[
  ['<b>Saya</b> <u>tinggal</u> di Melbourne.','I live in Melbourne.','Before the verb, <b>saya</b> is the person doing the action. It means “I”.'],
  ['Teman <b>saya</b> <u>tinggal</u> di Bali.','My friend lives in Bali.','After a noun, <b>saya</b> shows whose friend it is. Teman saya means “my friend”.'],
@@ -574,12 +600,12 @@ let i=0,t=0,q=0,done={},picked=[],words=[],lines=[],d,bank=[],answered=false
 try{done=JSON.parse(localStorage.indonesian7||'{}');i=Number(localStorage.lesson7)||0}catch{}
 const key=()=>i+'-'+t, num=n=>String(n).padStart(2,'0'),percent=x=>Math.round(tabs.filter((_,a)=>done[x+'-'+a]).length*100/7)
 function save(){try{localStorage.indonesian7=JSON.stringify(done);localStorage.lesson7=i}catch{}}
-function go(x,a=0){
+function go(x,a=0,j=0){point=j;
  document.body.classList.remove('focus');ordering=false;i=x;t=a;q=0;save();document.body.classList.remove('open');stopVoice()
- d=material[i];words=[d[2],d[4]].flatMap(g=>g.split(',').map(v=>v.split(':')));const original=d.slice(6,9).map(v=>v.split('='));lines=t===1?grammarCards[i].sentences:original
+ d=material[i];words=[d[2],d[4]].flatMap(g=>g.split(',').map(v=>v.split(':')));const original=d.slice(6,9).map(v=>v.split('='));lines=t===1?pointsFor(i)[point].sentences:original
  $('aside').innerHTML='<div class="brand"><b></b>Indonesian<span>Boost</span><button class="mobile" onclick="toggleMenu()">'+icons.X+'</button></div><button class="theme" role="switch" aria-label="Dark mode" aria-checked="'+document.body.classList.contains('dark')+'" onclick="toggleTheme(this)">Dark mode <i></i></button><div class="course">INDONESIAN COURSES</div><details open><summary>Year 7 <small>'+lessons.filter((_,j)=>percent(j)===100).length+'/14</small>'+icons.ChevronRight+'</summary>'+lessons.map((l,j)=>(lessons[j-1]?.unit!==l.unit?'<h4>'+({'Chapter 1':'1 · Introductions','Chapter 2':'2 · About me','Chapter 3':'3 · Family','Chapter 4':'4 · Places and travel'}[l.unit]||l.unit)+'</h4>':'')+'<button class="lesson '+(i===j?'active':'')+'" onclick="go('+j+')">'+(percent(j)===100?icons.Check:icons.BookOpen)+'<span>'+l.id+': '+l.title+'</span></button>').join('')+'</details>'
  $('aside .active').scrollIntoView({block:'nearest'})
- $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+vocab()+'<h2>Grammar</h2>'+grammarCards[i].form+'<p>'+grammarCards[i].why+'</p>'+grammarCards[i].sentences.map(([s,e])=>'<div>'+s+' — '+e+'</div>').join('')+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+'</p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
+ $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+vocab()+'<h2>Grammar</h2>'+grammarPrint(i)+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+'</p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
  $('nav .active').scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);draw()
 }
 function toggleMenu(){document.body.classList.toggle('open')}
@@ -588,7 +614,12 @@ function vocab(){return [1,3].map(k=>'<div class="group"><h2><em>'+((k+1)/2)+'</
  let j=n+(k===3?d[2].split(',').length:0),[s,e]=words[j]
  return '<div class="card">'+picture(j)+'<div><b lang="id">'+s+'</b><div class="meaning">'+e+'</div></div>'+play(j)+'</div>'
 }).join('')+'</div></div>').join('')}
-function finish(){done[key()]=true;save();if(i===13&&t===6){go(i,t);$('article').innerHTML='<h2>Lesson finished</h2><button class="primary" onclick="go(i)">Review lesson</button>'}else go(t===6?i+1:i,(t+1)%7)}
+function finish(){
+ if(t===1&&i===0){
+  done['quiz0-'+point]=true;done['read0-'+point]=true;save()
+  if(!done['quiz0-'+(1-point)]&&!done[key()])return choosePoint(1-point)
+ }
+done[key()]=true;save();if(i===13&&t===6){go(i,t);$('article').innerHTML='<h2>Lesson finished</h2><button class="primary" onclick="go(i)">Review lesson</button>'}else go(t===6?i+1:i,(t+1)%7)}
 function shuffle(a){for(let z=a.length-1;z>0;z--){let r=Math.floor(Math.random()*(z+1));[a[z],a[r]]=[a[r],a[z]]}return a}
 function draw(){stopVoice()
  document.getElementById('audio').textContent=''

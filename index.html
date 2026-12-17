@@ -196,6 +196,23 @@ button.listenClip{display:inline-flex;vertical-align:middle;background:transpare
  .printWords td:last-child{border-left:.2mm solid #cbd7d8}
  .printWords tr:nth-child(5n) td,.printWords tr:last-child td{border-bottom-color:#719295}
 }
+@media print {
+ body main #paper{font:10pt/1.22 Arial,sans-serif}
+ #paper h2{margin:3mm 0 1.2mm;font-size:13pt}
+ #paper .model{margin:1mm 0}
+ #paper .directions{font-weight:600;color:#234b56;margin:1mm 0}
+ #paper :is(.chooseRow,.matchRow,.meaningRow){display:grid;grid-template-columns:54% 46%;align-items:center;min-height:6mm}
+ #paper i{display:inline-block;width:9mm;border-bottom:.25mm solid #68868b;margin-right:2mm}
+ #paper .meaningRow i{width:100%;height:4mm}
+ #paper .readLine{width:53mm}
+ #paper u{text-underline-offset:2px;font-weight:bold}
+ #paper hr{margin:5mm 0 1mm}
+}
+@media print {
+
+ #paper h2{margin-top:2mm}
+ #paper p{line-height:1.2;margin:1mm 0}
+}
 </style>
 <body><aside></aside><main></main><dialog id="gameWindow"><form method="dialog"><button>← Back to course</button></form></dialog><script>function openGame(){
  stopVoice();document.body.classList.remove('open')
@@ -2910,11 +2927,38 @@ function go(x,a=0,j=0){point=j;
  d=material[i];words=[d[2],d[4]].flatMap(g=>g.split(',').map(v=>v.split(':')));const original=d.slice(6,9).map(v=>v.split('='));lines=t===1?pointsFor(i)[point].sentences:original
  $('aside').innerHTML='<div class="brand"><b></b>Indonesian<span>Boost</span><button class="mobile" onclick="toggleMenu()">'+icons.X+'</button></div><button class="theme" role="switch" aria-label="Dark mode" aria-checked="'+document.body.classList.contains('dark')+'" onclick="toggleTheme(this)">Dark mode <i></i></button><button class="gameLink" onclick="openGame()"><span aria-hidden="true">▶</span> Teman Baru!</button><div class="course">INDONESIAN COURSES</div><details open><summary>Year 7 <small>'+lessons.filter((_,j)=>percent(j)===100).length+'/'+lessons.length+'</small>'+icons.ChevronRight+'</summary>'+lessons.map((l,j)=>(lessons[j-1]?.unit!==l.unit?'<h4>'+({'Chapter 1':'1 · Introductions','Chapter 2':'2 · About me','Chapter 3':'3 · Family','Chapter 4':'4 · Places and travel'}[l.unit]||l.unit)+'</h4>':'')+'<button class="lesson '+(i===j?'active':'')+'" onclick="go('+j+')">'+(percent(j)===100?icons.Check:icons.BookOpen)+'<span>'+l.id+': '+l.title+'</span></button>').join('')+'</details><small class="credits">Audio includes recordings used with permission and AI voice conversions using <a href="https://github.com/myshell-ai/OpenVoice">OpenVoice</a>. Base speech generated with <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium" target="_blank" rel="noopener">Piper Indonesian</a> using the <a href="https://github.com/s-sakti/data_indsp_news_tts" target="_blank" rel="noopener">Indonesian news dataset</a>. Audio shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small>'
  $('aside .active').scrollIntoView({block:'nearest'})
- $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+printVocabulary(words)+'<h2>Grammar</h2>'+grammarPrint(i)+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+'</p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
+ $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+printVocabulary(words)+'<h2>Grammar</h2>'+pointsFor(i).map((p,j)=>'<div class="model"><b>'+p.form+'</b> &nbsp; '+p.sentences[0].join(' &mdash; ')+'</div><div>'+(i===0?['After an animal, saya means “my”. Put the colour last.','After an animal, itu means “that”. English adds “is” before the colour.'][j]:p.why)+'</div>').join('')+printPractice(i)+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+' <i class="readLine"></i></p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
  $('nav .active').scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);draw()
 }
 function toggleMenu(){document.body.classList.toggle('open')}
 function play(j){return '<button aria-label="Listen to '+words[j][0]+'" onclick="speak(words['+j+'][0])">'+icons.Volume2+'</button>'}
+function printPractice(n){
+ // Each pair tests the lesson pattern with a new subject, object or context.
+ const questions=[
+ [['Kuda (saya / itu) putih.', 'My horse is white.'],['Anjing (saya / itu) cokelat.', 'That dog is brown.']],
+ [['Mira (punya / itu) kelinci.', 'Mira has a rabbit.'],['(Saya / Dia) punya ikan.', 'I have a fish.']],
+ [['Nama (saya / kamu) Rani.', 'My name is Rani.'],['Nama (saya / kamu) Dito.', 'Your name is Dito.']],
+ [['Mira (di / dari) Jepang.', 'Mira is from Japan.'],['Dito dari (Jerman / Jepang).', 'Dito is from Germany.']],
+ [['Rani (dari / berbahasa) Jepang.', 'Rani speaks Japanese.'],['Saya (berbahasa / dari) Inggris.', 'I speak English.']],
+ [['Selamat (pagi / malam), Pak.', 'Good evening, sir.'],['Selamat pagi, (Bu / Pak).', 'Good morning, ma’am.']],
+ [['Rani (dari / di) kelas tujuh.', 'Rani is in Year 7.'],['Saya di kelas (sembilan / delapan).','I am in Year 8.']],
+ [['Mira (dari / di) mana?', 'Where is Mira from?'],['Rani dari (siapa / mana)?','Where is Rani from?']],
+ [['Saya suka (membaca / bermain) buku.', 'I like reading books.'],['Saya suka (bermain / membaca) gitar.', 'I like playing guitar.']],
+ [['Saya (suka / tidak suka) musik.', 'I do not like music.'],['Saya (tidak suka / suka) gitar.', 'I like guitars.']],
+ [['Mira pergi (di / ke) Bali.', 'Mira goes to Bali.'],['Saya (pergi ke / di) sekolah.', 'I go to school.']],
+ [['Ini (buku / buku-buku) saya.', 'These are my books.'],['Ini (teman / teman-teman) saya.', 'This is my friend.']],
+ [['Ayo (melihat / mendengarkan) taman indah.', 'Let’s see beautiful parks.'],['Ayo melihat (rumah unik / unik rumah).', 'Let’s see unique houses.']]
+ ][n]
+ const matches=examples[n].slice(3,7)
+ const order=[[2,0,3,1],[1,3,0,2],[3,2,0,1]][n%3]
+ const targets=[['menggambar','dan'],['baru','dengarkan'],['identitas','kamu'],['negara','Jerman'],['dari','Saya'],['sekali lagi','lebih pelan'],['dua','enam'],['tinggal','teman'],['band saya','tim saya'],['menonton','makan'],['dengan','mal'],['unik','asyik'],['tradisional','provinsi']][n]
+ return '<h2>Grammar practice</h2><div class="directions">Circle the option that matches the English meaning.</div>'+
+ questions.map(([s,e],j)=>'<div class="chooseRow"><span lang="id">'+(j+1)+'. '+s+'</span><span>'+e+'</span></div>').join('')+
+ '<h2>Words in usage</h2><div class="directions">A. Match each sentence to its English meaning. Write the letter on the line.</div>'+
+ matches.map(([s],j)=>'<div class="matchRow"><span lang="id">'+(j+1)+'. <i></i> '+s+'</span><span>'+String.fromCharCode(65+j)+'. '+matches[order[j]][1]+'</span></div>').join('')+
+ '<div class="directions">B. Write the English meaning of each underlined word or phrase.</div>'+
+ targets.map((word,j)=>'<div class="meaningRow"><span lang="id">'+(j+1)+'. '+examples[n][7+j][0].replace(word,'<u>'+word+'</u>')+'</span><i></i></div>').join('')
+}
 function printVocabulary(items){
  const half=Math.ceil(items.length/2)
  const tables=[0,half].map(start=>{

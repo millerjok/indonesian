@@ -168,6 +168,34 @@ aside .gameLink{width:100%;display:flex;justify-content:flex-start;gap:10px;marg
 .grid .card b[lang=id]{overflow-wrap:anywhere} .grid .card{height:auto;min-height:164px}.grid .drawing small{font-size:14px}
 
 button.listenClip{display:inline-flex;vertical-align:middle;background:transparent;color:inherit;padding:5px;border-radius:50%}button.listenClip:hover{background:#729ecd30}button.listenClip svg{width:20px;height:20px}
+@page {size:A4 portrait;margin:12mm}
+@media print {
+ html,body,body.dark,body main,body main>section,body main #paper{
+  background:white!important;color:#151d24!important;margin:0!important;padding:0!important;
+  width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important;
+  height:auto!important;overflow:visible!important;font:10pt/1.3 Arial,sans-serif
+ }
+ body main>section,body main #paper{display:block!important}
+ main>section .top,main>section .meter,body::before,main>section::before,main>section::after{display:none!important}
+ body main>section h1{margin:0 0 1mm;max-width:none;color:#192f45!important;font:700 15pt Arial,sans-serif;letter-spacing:0}
+ body main>section div[lang]{font:10pt Arial,sans-serif;color:#385963!important}
+ #paper h2{font:bold 14pt Georgia,serif;color:#192f45;margin:4mm 0 1.5mm;break-after:avoid}
+ #paper h3,#paper p{font-size:10pt;margin:1.5mm 0}
+ #paper h3{break-after:avoid}
+ #paper hr{margin:6mm 0 2mm;border:0;border-bottom:.25mm solid #869da1}
+ #paper p:has(+hr){break-after:avoid}
+ .printWords{break-inside:avoid}
+ .printWords small{font:italic 10pt Georgia,serif;color:#355e68;margin-left:2mm}
+ .printWords>div{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+ .printWords table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font:10pt Arial,sans-serif;color:#101920}
+ .printWords th,.printWords td{padding:0 1mm;border:0;border-bottom:.2mm solid #b4c6c8}
+ .printWords th{height:6mm;background:#e6eff0;color:#1c394a;font-size:9pt;border-top:.45mm solid #396871;print-color-adjust:exact}
+ .printWords tr>:first-child{width:9mm;text-align:right;color:#435766;font-size:8.5pt}
+ .printWords tr>:nth-child(2){width:40mm}
+ .printWords td{height:8.5mm}
+ .printWords td:last-child{border-left:.2mm solid #cbd7d8}
+ .printWords tr:nth-child(5n) td,.printWords tr:last-child td{border-bottom-color:#719295}
+}
 </style>
 <body><aside></aside><main></main><dialog id="gameWindow"><form method="dialog"><button>← Back to course</button></form></dialog><script>function openGame(){
  stopVoice();document.body.classList.remove('open')
@@ -2882,11 +2910,20 @@ function go(x,a=0,j=0){point=j;
  d=material[i];words=[d[2],d[4]].flatMap(g=>g.split(',').map(v=>v.split(':')));const original=d.slice(6,9).map(v=>v.split('='));lines=t===1?pointsFor(i)[point].sentences:original
  $('aside').innerHTML='<div class="brand"><b></b>Indonesian<span>Boost</span><button class="mobile" onclick="toggleMenu()">'+icons.X+'</button></div><button class="theme" role="switch" aria-label="Dark mode" aria-checked="'+document.body.classList.contains('dark')+'" onclick="toggleTheme(this)">Dark mode <i></i></button><button class="gameLink" onclick="openGame()"><span aria-hidden="true">▶</span> Teman Baru!</button><div class="course">INDONESIAN COURSES</div><details open><summary>Year 7 <small>'+lessons.filter((_,j)=>percent(j)===100).length+'/'+lessons.length+'</small>'+icons.ChevronRight+'</summary>'+lessons.map((l,j)=>(lessons[j-1]?.unit!==l.unit?'<h4>'+({'Chapter 1':'1 · Introductions','Chapter 2':'2 · About me','Chapter 3':'3 · Family','Chapter 4':'4 · Places and travel'}[l.unit]||l.unit)+'</h4>':'')+'<button class="lesson '+(i===j?'active':'')+'" onclick="go('+j+')">'+(percent(j)===100?icons.Check:icons.BookOpen)+'<span>'+l.id+': '+l.title+'</span></button>').join('')+'</details><small class="credits">Audio includes recordings used with permission and AI voice conversions using <a href="https://github.com/myshell-ai/OpenVoice">OpenVoice</a>. Base speech generated with <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/id/id_ID/news_tts/medium" target="_blank" rel="noopener">Piper Indonesian</a> using the <a href="https://github.com/s-sakti/data_indsp_news_tts" target="_blank" rel="noopener">Indonesian news dataset</a>. Audio shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small>'
  $('aside .active').scrollIntoView({block:'nearest'})
- $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+vocab()+'<h2>Grammar</h2>'+grammarPrint(i)+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+'</p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
+ $('main').innerHTML='<section><div class="top"><button class="mobile" aria-label="Lessons" onclick="toggleMenu()">'+icons.Menu+'</button><strong>Year 7</strong>'+lessons[i].unit+'<button onclick="print()" aria-label="Print lesson">'+icons.Printer+' Print</button></div><h1>Lesson '+(i+1)+': '+lessons[i].title+'</h1><div lang="id">'+d[0]+'</div><div class="meter">Lesson progress <b>'+percent(i)+'%</b></div><progress max="100" value="'+percent(i)+'"></progress></section><nav>'+tabs.map((s,j)=>'<button title="'+s+'" aria-label="'+s+'" class="'+(t===j?'active':'')+'" onclick="go(i,'+j+')">'+(done[i+'-'+j]?icons.Check:icons[symbols[j]])+'<span>'+s+'</span></button>').join('')+'</nav><div id="audio" role="status"></div><article></article><div id="paper">'+printVocabulary(words)+'<h2>Grammar</h2>'+grammarPrint(i)+'<h2>Reading</h2>'+original.map(v=>v[0]).join(' ')+'<p>'+d[9].split('=')[0]+'</p><h2>Translate into English</h2>'+original.map(v=>'<p>'+v[0]+'</p><hr>').join('')+'</div>'
  $('nav .active').scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);draw()
 }
 function toggleMenu(){document.body.classList.toggle('open')}
 function play(j){return '<button aria-label="Listen to '+words[j][0]+'" onclick="speak(words['+j+'][0])">'+icons.Volume2+'</button>'}
+function printVocabulary(items){
+ const half=Math.ceil(items.length/2)
+ const tables=[0,half].map(start=>{
+  const rows=items.slice(start,start+half).map(([word],j)=>
+   '<tr><td>'+(start+j+1)+'.</td><td lang="id">'+word+'</td><td></td></tr>').join('')
+  return '<table><thead><tr><th scope="col">No.</th><th scope="col">Indonesian</th><th scope="col">English</th></tr></thead><tbody>'+rows+'</tbody></table>'
+ })
+ return '<div class="printWords"><h2>Vocabulary <small lang="id">Kosakata</small></h2><div>'+tables.join('')+'</div></div>'
+}
 function vocab(){return [1,3].map(k=>'<div class="group"><h2><em>'+((k+1)/2)+'</em>'+d[k]+'</h2><div class="grid">'+d[k+1].split(',').map((p,n)=>{
  let j=n+(k===3?d[2].split(',').length:0),[s,e]=words[j]
  return '<div class="card">'+picture(j)+'<div><b lang="id">'+s+'</b><div class="meaning">'+e+'</div></div>'+play(j)+'</div>'
